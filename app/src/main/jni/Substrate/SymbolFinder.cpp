@@ -122,7 +122,7 @@ static int do_load(int fd, symtab_t symtab) {
     }
 
     /* section header table */
-    size = ehdr.e_shentsize * ehdr.e_shnum;
+    size = static_cast<size_t>(ehdr.e_shentsize) * static_cast<size_t>(ehdr.e_shnum);
     shdr = (Elf32_Shdr *) xmalloc(size);
     rv = my_pread(fd, shdr, size, ehdr.e_shoff);
     if (0 > rv) {
